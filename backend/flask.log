@@ -1,0 +1,15 @@
+ * Serving Flask app 'PurpleForest'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:3000
+ * Running on http://192.168.68.101:3000
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 409-212-381
+127.0.0.1 - - [03/Jul/2026 00:00:23] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [03/Jul/2026 00:01:36] "[31m[1mPOST /bloom HTTP/1.1[0m" 400 -
+127.0.0.1 - - [03/Jul/2026 00:01:45] "POST /bloom HTTP/1.1" 200 -
+127.0.0.1 - - [03/Jul/2026 00:02:35] "POST /bloom HTTP/1.1" 200 -
+127.0.0.1 - - [03/Jul/2026 00:02:42] "[31m[1mPOST /bloom HTTP/1.1[0m" 400 -
