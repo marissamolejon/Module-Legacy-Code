@@ -5,6 +5,7 @@ from typing import Any, Dict, List, Optional
 
 from data.connection import db_cursor
 from data.users import User
+from psycopg2.errors import UniqueViolation
 
 
 @dataclass
@@ -13,6 +14,9 @@ class Bloom:
     sender: User
     content: str
     sent_timestamp: datetime.datetime
+    rebloomer: Optional[str] = None
+    rebloom_timestamp: Optional[datetime.datetime] = None
+    rebloom_count: int = 0
 
 
 def add_bloom(*, sender: User, content: str) -> Bloom:
@@ -140,3 +144,85 @@ def make_limit_clause(limit: Optional[int], kwargs: Dict[Any, Any]) -> str:
     else:
         limit_clause = ""
     return limit_clause
+
+
+def add_rebloom(*, rebloomer: User, bloom_id: int) -> None:
+    with db_cursor() as cur:
+        try:
+            cur.execute(
+                "INSERT INTO reblooms (bloom_id, rebloomer_id, rebloom_timestamp) VALUES (%(bloom_id)s, %(rebloomer_id)s, %(timestamp)s)",
+                dict(
+                    bloom_id=bloom_id,
+                    rebloomer_id=rebloomer.id,
+                    timestamp=datetime.datetime.now(datetime.UTC),
+                ),
+            )
+        except UniqueViolation:
+            # Already rebloomed - treat as idempotent request, same as follow().
+            pass
+
+
+def get_rebloom_count(bloom_id: int) -> int:
+    with db_cursor() as cur:
+        cur.execute(
+            "SELECT COUNT(*) FROM reblooms WHERE bloom_id = %s",
+            (bloom_id,),
+        )
+        row = cur.fetchone()
+        return row[0]
+    
+def get_home_timeline(username: str, *, limit: int = 50) -> List[Bloom]:
+    with db_cursor() as cur:
+        cur.execute(
+            """
+            SELECT * FROM (
+                SELECT DISTINCT ON (id) * FROM (
+                    SELECT
+                        b.id, sender.username AS sender_username, b.content, b.send_timestamp,
+                        NULL AS rebloomer, NULL::TIMESTAMP AS rebloom_timestamp
+                    FROM blooms b
+                    INNER JOIN users sender ON sender.id = b.sender_id
+                    WHERE b.sender_id = (SELECT id FROM users WHERE username = %(username)s)
+                       OR b.sender_id IN (
+                            SELECT followee FROM follows
+                            WHERE follower = (SELECT id FROM users WHERE username = %(username)s)
+                       )
+
+                    UNION ALL
+
+                    SELECT
+                        b.id, sender.username AS sender_username, b.content, b.send_timestamp,
+                        rebloomer.username AS rebloomer, r.rebloom_timestamp
+                    FROM reblooms r
+                    INNER JOIN blooms b ON b.id = r.bloom_id
+                    INNER JOIN users sender ON sender.id = b.sender_id
+                    INNER JOIN users rebloomer ON rebloomer.id = r.rebloomer_id
+                    WHERE r.rebloomer_id = (SELECT id FROM users WHERE username = %(username)s)
+                       OR r.rebloomer_id IN (
+                            SELECT followee FROM follows
+                            WHERE follower = (SELECT id FROM users WHERE username = %(username)s)
+                       )
+                ) combined
+                ORDER BY id, COALESCE(rebloom_timestamp, send_timestamp) DESC
+            ) deduped
+            ORDER BY COALESCE(rebloom_timestamp, send_timestamp) DESC
+            LIMIT %(limit)s
+            """,
+            dict(username=username, limit=limit),
+        )
+        rows = cur.fetchall()
+        blooms_list = []
+        for row in rows:
+            bloom_id, sender_username, content, timestamp, rebloomer, rebloom_ts = row
+            blooms_list.append(
+                Bloom(
+                    id=bloom_id,
+                    sender=sender_username,
+                    content=content,
+                    sent_timestamp=timestamp,
+                    rebloomer=rebloomer,
+                    rebloom_timestamp=rebloom_ts,
+                    rebloom_count=get_rebloom_count(bloom_id),
+                )
+            )
+    return blooms_list

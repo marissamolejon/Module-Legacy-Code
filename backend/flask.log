@@ -1,0 +1,110 @@
+ * Serving Flask app 'PurpleForest'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:3000
+ * Running on http://192.168.1.134:3000
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 126-146-913
+127.0.0.1 - - [07/Jul/2026 11:51:21] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 11:51:58] "[35m[1mGET /home HTTP/1.1[0m" 500 -
+Traceback (most recent call last):
+  File "/Users/marissamolejon/MCB/Module-Legacy-Code/backend/.venv/lib/python3.11/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marissamolejon/MCB/Module-Legacy-Code/backend/.venv/lib/python3.11/site-packages/flask/app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marissamolejon/MCB/Module-Legacy-Code/backend/.venv/lib/python3.11/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marissamolejon/MCB/Module-Legacy-Code/backend/.venv/lib/python3.11/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marissamolejon/MCB/Module-Legacy-Code/backend/.venv/lib/python3.11/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marissamolejon/MCB/Module-Legacy-Code/backend/.venv/lib/python3.11/site-packages/flask_cors/extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marissamolejon/MCB/Module-Legacy-Code/backend/.venv/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marissamolejon/MCB/Module-Legacy-Code/backend/.venv/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marissamolejon/MCB/Module-Legacy-Code/backend/.venv/lib/python3.11/site-packages/flask_jwt_extended/view_decorators.py", line 170, in decorator
+    return current_app.ensure_sync(fn)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marissamolejon/MCB/Module-Legacy-Code/backend/endpoints.py", line 211, in home_timeline
+    return jsonify(blooms.get_home_timeline(current_user.username, limit=50))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marissamolejon/MCB/Module-Legacy-Code/backend/data/blooms.py", line 177, in get_home_timeline
+    cur.execute(
+psycopg2.errors.FeatureNotSupported: invalid UNION/INTERSECT/EXCEPT ORDER BY clause
+LINE 28:             ORDER BY COALESCE(rebloom_timestamp, send_timest...
+                              ^
+DETAIL:  Only result column names can be used, not expressions or functions.
+HINT:  Add the expression/function to every SELECT, or move the UNION into a FROM clause.
+
+ * Detected change in '/Users/marissamolejon/MCB/Module-Legacy-Code/backend/data/blooms.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 126-146-913
+127.0.0.1 - - [07/Jul/2026 11:54:07] "GET /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 11:55:03] "POST /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 11:55:50] "GET /home HTTP/1.1" 200 -
+ * Detected change in '/Users/marissamolejon/MCB/Module-Legacy-Code/backend/data/blooms.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 126-146-913
+127.0.0.1 - - [07/Jul/2026 11:58:42] "GET /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 11:59:16] "POST /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 11:59:33] "[31m[1mPOST /rebloom HTTP/1.1[0m" 400 -
+127.0.0.1 - - [07/Jul/2026 12:00:27] "GET /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:20:43] "OPTIONS /login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:20:43] "[31m[1mPOST /login HTTP/1.1[0m" 403 -
+127.0.0.1 - - [07/Jul/2026 12:21:58] "OPTIONS /login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:21:58] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:21:58] "OPTIONS /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:21:58] "OPTIONS /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:21:58] "OPTIONS /suggested-follows/3 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:21:58] "GET /suggested-follows/3 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:21:58] "GET /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:21:58] "GET /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:22:35] "OPTIONS /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:22:35] "[31m[1mPOST /rebloom HTTP/1.1[0m" 400 -
+127.0.0.1 - - [07/Jul/2026 12:24:13] "OPTIONS /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:24:13] "[31m[1mPOST /rebloom HTTP/1.1[0m" 400 -
+127.0.0.1 - - [07/Jul/2026 12:28:41] "OPTIONS /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:28:41] "GET /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:28:41] "OPTIONS /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:28:41] "GET /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:28:45] "OPTIONS /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:28:45] "POST /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:28:45] "OPTIONS /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:28:45] "GET /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:29:04] "OPTIONS /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:29:04] "GET /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:29:04] "OPTIONS /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:29:04] "GET /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:29:37] "OPTIONS /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:29:37] "[31m[1mPOST /rebloom HTTP/1.1[0m" 400 -
+127.0.0.1 - - [07/Jul/2026 12:30:25] "OPTIONS /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:30:25] "POST /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:30:25] "OPTIONS /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:30:25] "GET /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:31:29] "OPTIONS /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:31:30] "POST /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:31:30] "OPTIONS /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:31:30] "GET /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:31:47] "OPTIONS /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:31:47] "POST /rebloom HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:31:47] "OPTIONS /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 12:31:47] "GET /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 22:05:43] "OPTIONS /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 22:05:43] "GET /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 22:05:43] "OPTIONS /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 22:05:43] "GET /profile/sample HTTP/1.1" 200 -

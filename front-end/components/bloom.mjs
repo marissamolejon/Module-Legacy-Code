@@ -1,3 +1,5 @@
+import {apiService} from "../index.mjs";
+
 /**
  * Create a bloom component
  * @param {string} template - The ID of the template to clone
@@ -14,12 +16,15 @@ const createBloom = (template, bloom) => {
   if (!bloom) return;
   const bloomFrag = document.getElementById(template).content.cloneNode(true);
   const bloomParser = new DOMParser();
-
   const bloomArticle = bloomFrag.querySelector("[data-bloom]");
   const bloomUsername = bloomFrag.querySelector("[data-username]");
   const bloomTime = bloomFrag.querySelector("[data-time]");
   const bloomTimeLink = bloomFrag.querySelector("a:has(> [data-time])");
   const bloomContent = bloomFrag.querySelector("[data-content]");
+  const rebloomIndicator = bloomFrag.querySelector("[data-rebloom-indicator]");
+  const rebloomerUsername = bloomFrag.querySelector("[data-rebloomer-username]");
+  const rebloomCount = bloomFrag.querySelector("[data-rebloom-count]");
+  const rebloomButton = bloomFrag.querySelector("[data-action='rebloom']");
 
   bloomArticle.setAttribute("data-bloom-id", bloom.id);
   bloomUsername.setAttribute("href", `/profile/${bloom.sender}`);
@@ -31,8 +36,33 @@ const createBloom = (template, bloom) => {
       .body.childNodes
   );
 
+  if (bloom.rebloomer) {
+    rebloomIndicator.hidden = false;
+    rebloomerUsername.setAttribute("href", `/profile/${bloom.rebloomer}`);
+    rebloomerUsername.textContent = bloom.rebloomer;
+  }
+
+  if (bloom.rebloom_count > 0) {
+    rebloomCount.hidden = false;
+    rebloomCount.textContent =
+      bloom.rebloom_count === 1
+        ? "1 rebloom"
+        : `${bloom.rebloom_count} reblooms`;
+  }
+
+  rebloomButton.setAttribute("data-bloom-id", bloom.id);
+  rebloomButton.addEventListener("click", handleRebloom);
+
   return bloomFrag;
 };
+
+async function handleRebloom(event) {
+  const button = event.target;
+  const bloomId = button.getAttribute("data-bloom-id");
+  if (!bloomId) return;
+
+  await apiService.rebloom(Number(bloomId));
+}
 
 function _formatHashtags(text) {
   if (!text) return text;
@@ -84,4 +114,4 @@ function _formatTimestamp(timestamp) {
   }
 }
 
-export {createBloom};
+export {createBloom, handleRebloom};

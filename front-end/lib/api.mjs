@@ -259,6 +259,23 @@ async function followUser(username) {
   }
 }
 
+async function rebloom(bloomId) {
+  try {
+    const data = await _apiRequest("/rebloom", {
+      method: "POST",
+      body: JSON.stringify({bloom_id: bloomId}),
+    });
+
+    if (data.success) {
+      await getBlooms();
+    }
+
+    return data;
+  } catch (error) {
+    return {success: false};
+  }
+}
+
 async function unfollowUser(username) {
   try {
     const data = await _apiRequest(`/unfollow/${username}`, {
@@ -292,6 +309,7 @@ const apiService = {
   getBlooms,
   postBloom,
   getBloomsByHashtag,
+  rebloom,
 
   // User methods
   getProfile,
