@@ -1,0 +1,64 @@
+ * Serving Flask app 'PurpleForest'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:3000
+ * Running on http://192.168.1.134:3000
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 126-146-913
+127.0.0.1 - - [07/Jul/2026 22:48:10] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 22:48:39] "POST /follow HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 22:48:39] "GET /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 22:49:13] "POST /unfollow/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 22:49:19] "GET /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 22:49:48] "POST /unfollow/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 22:50:01] "[33mPOST /unfollow/NotARealUser HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/Jul/2026 23:00:46] "GET /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:01:13] "OPTIONS /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:01:13] "GET /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:01:13] "OPTIONS /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:01:13] "GET /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:01:23] "OPTIONS /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:01:23] "GET /profile HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:01:23] "OPTIONS /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:01:23] "GET /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:01:53] "OPTIONS /profile/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:01:53] "GET /profile/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:25] "OPTIONS /follow HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:25] "POST /follow HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:25] "OPTIONS /profile/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:25] "OPTIONS /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:25] "OPTIONS /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:25] "GET /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:25] "GET /profile/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:25] "GET /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:25] "OPTIONS /suggested-follows/3 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:25] "GET /suggested-follows/3 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:28] "OPTIONS /unfollow/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:28] "POST /unfollow/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:28] "GET /profile/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:28] "GET /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:28] "GET /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:28] "GET /suggested-follows/3 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:32] "OPTIONS /follow HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:32] "POST /follow HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:32] "OPTIONS /profile/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:32] "OPTIONS /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:32] "OPTIONS /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:32] "GET /profile/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:32] "GET /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:32] "GET /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:32] "OPTIONS /suggested-follows/3 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:02:32] "GET /suggested-follows/3 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:03:32] "OPTIONS /unfollow/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:03:32] "POST /unfollow/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:03:32] "OPTIONS /profile/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:03:32] "OPTIONS /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:03:32] "OPTIONS /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:03:32] "GET /profile/sample HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:03:32] "GET /profile/AS HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:03:32] "GET /home HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:03:32] "OPTIONS /suggested-follows/3 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jul/2026 23:03:32] "GET /suggested-follows/3 HTTP/1.1" 200 -
