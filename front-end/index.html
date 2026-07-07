@@ -232,13 +232,22 @@
     </template>
     <!-- Timeline  -->
     <!-- Bloom Template -->
-    <template id="bloom-template">
+   <template id="bloom-template">
       <article class="bloom box" data-bloom data-bloom-id="">
+        <div class="bloom__rebloom-indicator" data-rebloom-indicator hidden>
+          🔁 Rebloomed by <a href="#" data-rebloomer-username></a>
+        </div>
         <div class="bloom__header flex">
           <a href="#" class="bloom__username" data-username>Username</a>
           <a href="#" class="bloom__time"><time class="bloom__time" data-time>2m</time></a>
         </div>
         <div class="bloom__content" data-content></div>
+        <div class="bloom__footer flex" style="justify-content: flex-start; gap: var(--space);">
+          <button data-action="rebloom" class="bloom__rebloom-button" type="button">
+            🔁 Rebloom
+          </button>
+          <span class="bloom__rebloom-count" data-rebloom-count hidden></span>
+        </div>
       </article>
     </template>
 

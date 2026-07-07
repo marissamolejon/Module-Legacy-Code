@@ -194,6 +194,12 @@ dialog {
   grid-area: char-count;
 }
 
+.bloom__footer.flex {
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--space);
+}
+
 /* LOGIN */
 .login__container {
   margin: 1em 0 auto auto;
